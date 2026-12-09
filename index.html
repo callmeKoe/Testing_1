@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday [Name]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blush: #f4c4c4;
+      --gold: #e8c36a;
+      --cream: #fff6ee;
+      --ink: #2b1a22;
+      --wine: #7a2e45;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: Outfit, sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 20% 10%, #5a1f36 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, #3d1a2a 0%, transparent 45%),
+        #1a0b12;
+      overflow-x: hidden;
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 246, 238, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 78% 18%, rgba(232, 195, 106, 0.8), transparent),
+        radial-gradient(1px 1px at 42% 68%, rgba(255, 246, 238, 0.5), transparent),
+        radial-gradient(1.5px 1.5px at 88% 72%, rgba(244, 196, 196, 0.7), transparent),
+        radial-gradient(1px 1px at 28% 88%, rgba(232, 195, 106, 0.6), transparent);
+      animation: twinkle 6s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    .wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+    }
+
+    .invite {
+      width: min(520px, 100%);
+      text-align: center;
+      padding: 56px 36px 44px;
+      border: 1px solid rgba(232, 195, 106, 0.35);
+      background: linear-gradient(180deg, rgba(61, 22, 36, 0.88), rgba(26, 11, 18, 0.92));
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .invite::before,
+    .invite::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--gold);
+    }
+
+    .invite::before { top: 14px; left: 14px; border-right: 0; border-bottom: 0; }
+    .invite::after { bottom: 14px; right: 14px; border-left: 0; border-top: 0; }
+
+    .kicker {
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    h1 {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(3.2rem, 10vw, 5.2rem);
+      font-weight: 400;
+      margin: 18px 0 8px;
+      color: var(--cream);
+    }
+
+    .name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.7rem;
+      font-style: italic;
+      color: var(--blush);
+    }
+
+    .rule {
+      width: 72px;
+      height: 1px;
+      margin: 22px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    p {
+      color: rgba(255, 246, 238, 0.78);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .date {
+      margin-top: 18px;
+      margin-bottom: 32px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+
+    .open {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f3d58a, var(--gold));
+      padding: 13px 32px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(232, 195, 106, 0.28);
+    }
+
+    .hint {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: rgba(255, 246, 238, 0.45);
+    }
+
+    @media (max-width: 480px) {
+      .invite { padding: 44px 22px 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true"></div>
+  <main class="wrap">
+    <section class="invite">
+      <p class="kicker">A celebration awaits</p>
+      <h1>Happy Birthday</h1>
+      <h1>[Name]</h1>
+    
+      <div class="rule"></div>
+      <p></p>
+      <p class="date">[add date]2027</p>
+      <a class="open" href="wish.html">There is something special for you</a>
+      
+    </section>
+  </main>
+</body>
+</html>
